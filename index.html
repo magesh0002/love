@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>REDHU Loading</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:rgb(7, 7, 7);
+}
+
+/* Container */
+.container{
+    position:relative;
+    text-align:center;
+}
+
+/* Text */
+.text{
+    font-size:50px;
+    font-weight:700;
+    letter-spacing:5px;
+    display:inline-block;
+}
+
+/* Each letter */
+.text span{
+    display:inline-block;
+    animation: disappear 4s linear forwards;
+}
+
+/* Delay each letter */
+.text span:nth-child(1){ animation-delay:1s;}
+.text span:nth-child(2){ animation-delay:1.5s;}
+.text span:nth-child(3){ animation-delay:2s;}
+.text span:nth-child(4){ animation-delay:2.5s;}
+.text span:nth-child(5){ animation-delay:3s;}
+
+/* Disappear animation */
+@keyframes disappear{
+    0%{opacity:1; transform:translateX(0);}
+    100%{opacity:0; transform:translateX(-50px);}
+}
+
+/* Cat */
+.cat{
+    position:absolute;
+    right:-150px;
+    top:20px;
+    font-size:80px;
+    animation: moveCat 0.8s linear forwards;
+}
+
+/* Cat moves across text */
+@keyframes moveCat{
+    0%{right:-150px;}
+    100%{right:100%;}
+}
+
+/* Loading line */
+.line{
+    width:0;
+    height:2px;
+    background:#00ffcc;
+    margin:20px auto;
+    animation: grow 4s linear forwards;
+}
+
+@keyframes grow{
+    to{width:150px;}
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    body {
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    /* Text */
+    .text {
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    /* Cat */
+    .cat {
+        font-size: 50px;
+        top: 15px;
+        right: -100px;
+    }
+
+    /* Loading line */
+    .line {
+        margin: 15px auto;
+    }
+
+    @keyframes grow {
+        to { width: 100px; }
+    }
+}
+
+@media (max-width: 480px) {
+    /* Text */
+    .text {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    /* Cat */
+    .cat {
+        font-size: 40px;
+        top: 10px;
+        right: -80px;
+    }
+
+    /* Loading line */
+    .line {
+        margin: 12px auto;
+    }
+
+    @keyframes grow {
+        to { width: 80px; }
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+/* Video and Button Responsive */
+.question-container, .result-container {
+    max-width: 100%;
+    width: 100%;
+}
+
+.local-gif, .gif-result {
+    max-width: 100%;
+    height: auto;
+    width: 100%;
+}
+
+.button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+@media (max-width: 480px) {
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .button-container {
+        gap: 8px;
+        margin: 15px 0;
+    }
+}
+}
+
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+  rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="love_me_jmsn.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Loading Page -->
+<div id="loadingPage">
+    <div class="container">
+        <div class="text">
+            <span>R</span>
+            <span>E</span>
+            <span>D</span>
+            <span>H</span>
+            <span>U</span>
+        </div>
+
+        <div class="cat">💫</div>
+
+        <div class="line"></div>
+    </div>
+</div>
+
+<!-- Home Page -->
+<div id="homePage" style="display:none;">
+    <div class="question-container container">
+    <video class="local-gif" src="Reply me love.mp4" autoplay muted loop></video>
+      <h2 class="question"><em>Will you be my Valentine?</em></h2>
+      <div class="button-container">
+        <button class="yes-btn btn js-yes-btn">Yes</button>
+        <button class="no-btn btn js-no-btn">No</button>
+      </div>
+    </div>
+    <div class="result-container container">
+      <video class="gif-result" src="Love me.mp4" autoplay loop></video>
+      <h2>I knew it😍!</h2>
+    </div>
+
+    <div class="cssload-main">
+      <div class="cssload-heart">
+        <span class="cssload-heartL"></span>
+        <span class="cssload-heartR"></span>
+        <span class="cssload-square"></span>
+      </div>
+      <div class="cssload-shadow"></div>
+    </div>
+</div>
+
+<script>
+// Background music autoplay with user gesture fallback
+const bgMusic = document.getElementById('bgMusic');
+bgMusic.volume = 0.7;
+
+// Try immediate autoplay
+bgMusic.play().catch(() => {
+    console.log('Autoplay blocked - will play on user interaction');
+});
+
+// Fallback: Play on any user interaction
+const enableAudio = () => {
+    bgMusic.play().catch(e => console.error('Play failed:', e));
+    document.removeEventListener('click', enableAudio);
+    document.removeEventListener('touchstart', enableAudio);
+    document.removeEventListener('keydown', enableAudio);
+};
+
+document.addEventListener('click', enableAudio);
+document.addEventListener('touchstart', enableAudio);
+document.addEventListener('keydown', enableAudio);
+
+// Switch pages after animation
+setTimeout(() => {
+    document.getElementById('loadingPage').style.display = 'none';
+    document.getElementById('homePage').style.display = 'block';
+}, 4500);
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
